@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ماشین‌حساب مهندسی</string>
+    <string name="history">تاریخچه</string>
+    <string name="history_empty">هنوز محاسبه‌ای انجام نشده</string>
+    <string name="clear_history">پاک کردن</string>
+    <string name="close">بستن</string>
+    <string name="base_converter">تبدیل مبنای اعداد</string>
+    <string name="base_input">مقدار</string>
+    <string name="constants">ثابت‌های فیزیکی</string>
+</resources>
