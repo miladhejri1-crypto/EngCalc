@@ -16,9 +16,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
+      - name: Unpack project
+        run: unzip -q ./*.zip -d /tmp/proj
       - name: Build debug APK
+        working-directory: /tmp/proj/EngCalc
         run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: EngCalc-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: /tmp/proj/EngCalc/app/build/outputs/apk/debug/app-debug.apk
