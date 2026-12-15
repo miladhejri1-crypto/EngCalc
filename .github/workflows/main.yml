@@ -1,4 +1,4 @@
-name: Build APK
+name: Build release APK
 
 on:
   push:
@@ -18,10 +18,18 @@ jobs:
           gradle-version: 8.9
       - name: Unpack project
         run: unzip -q ./*.zip -d /tmp/proj
-      - name: Build debug APK
+      - name: Build release APK
         working-directory: /tmp/proj/EngCalc
-        run: gradle assembleDebug --no-daemon
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PATH: /tmp/release.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > /tmp/release.jks
+          gradle assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: EngCalc-debug-apk
-          path: /tmp/proj/EngCalc/app/build/outputs/apk/debug/app-debug.apk
+          name: EngCalc-release-apk
+          path: /tmp/proj/EngCalc/app/build/outputs/apk/release/app-release.apk
